@@ -8,6 +8,7 @@
     ./modules/ghostty.nix
     ./modules/gh.nix
     ./modules/git.nix
+    ./modules/opencode.nix
     ./modules/starship.nix
     ./modules/yt-dlp.nix
     ./modules/zed.nix
