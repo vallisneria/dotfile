@@ -1,12 +1,15 @@
-{ ... }:
+{ pkgs, lib, ... }:
 
 {
   programs.zed-editor = {
     enable = true;
 
-    # nix를 통해 받을 경우 직접 빌드하게 되므로
-    # 빌드된 바이너리를 받을 것
-    package = null;
+    extensions = [ "nix" ];
+
+    extraPackages = with pkgs; [
+      nixd
+      nixfmt
+    ];
 
     userSettings = {
       buffer_font_family = "Menlo";
@@ -33,6 +36,19 @@
       telemetry = {
         metrics = false;
         diagnostics = false;
+      };
+
+      lsp.nixd = {
+        binary.path = lib.getExe pkgs.nixd;
+      };
+
+      languages.Nix = {
+        language_servers = [ "nixd" "!nil" ];
+        tab_size = 2;
+
+        formatter.external = {
+          command = "nixfmt";
+        };
       };
     };
   };
